@@ -13,11 +13,14 @@ const formatTime = (seconds: number) => {
   return `${minutes}:${remaining}`;
 };
 
+const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+
 export function AudioCard({ result }: AudioCardProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState(1);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -48,6 +51,14 @@ export function AudioCard({ result }: AudioCardProps) {
     if (!audio) return;
     audio.currentTime = value;
     setCurrentTime(value);
+  };
+
+  const changePlaybackRate = (rate: number) => {
+    setPlaybackRate(rate);
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
   };
 
   const formatTag = result.format === "wav"
@@ -111,6 +122,16 @@ export function AudioCard({ result }: AudioCardProps) {
 
       <div className="audio-foot">
         <span className="format-tag">{formatTag}</span>
+        <select
+          className="playback-rate-select"
+          aria-label="Playback speed"
+          value={playbackRate}
+          onChange={(event) => changePlaybackRate(Number((event.currentTarget as HTMLSelectElement).value))}
+        >
+          {PLAYBACK_RATES.map((rate) => (
+            <option key={rate} value={rate}>{rate}x</option>
+          ))}
+        </select>
         <a className="btn-dl" href={result.url} download={result.filename} aria-label="Download generated audio">
           <Download size={12} strokeWidth={1.6} />
           Download

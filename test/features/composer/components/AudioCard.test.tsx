@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/preact";
+import { fireEvent, render, screen } from "@testing-library/preact";
 import { describe, expect, it } from "vitest";
 import type { SingleAudioResult } from "@/features/tts/signals";
 import { AudioCard } from "@/features/composer/components/AudioCard";
@@ -28,6 +28,21 @@ describe("AudioCard", () => {
     const download = screen.getByRole("link", { name: "Download generated audio" }) as HTMLAnchorElement;
     expect(download.getAttribute("href")).toBe("blob:test-audio");
     expect(download.getAttribute("download")).toBe("ter-clip.wav");
+  });
+
+  it("changes playback speed of the generated audio without changing its generation speed", () => {
+    const { container } = render(<AudioCard result={result} />);
+    const audio = container.querySelector("audio") as HTMLAudioElement;
+    const speed = screen.getByRole("combobox", { name: "Playback speed" }) as HTMLSelectElement;
+
+    expect(speed.value).toBe("1");
+    expect(audio.playbackRate).toBe(1);
+
+    fireEvent.change(speed, { target: { value: "1.5" } });
+
+    expect(audio.playbackRate).toBe(1.5);
+    expect(speed.value).toBe("1.5");
+    expect(screen.getByText("Kokoro · WAV · af_heart · WASM · 1.00x")).toBeTruthy();
   });
 
   it("shows MP3 format tag for mp3 results", () => {

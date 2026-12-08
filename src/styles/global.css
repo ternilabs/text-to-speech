@@ -1339,6 +1339,17 @@ button:disabled:focus-visible {
 }
 .format-tag { font-size: 11px; color: var(--color-dusk-gray); }
 
+.playback-rate-select {
+  margin: 0 8px 0 auto;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--color-faded-stone) 30%, transparent);
+  border-radius: 9999px;
+  background: var(--color-paper-white);
+  color: var(--color-graphite);
+  font-size: 12px;
+  cursor: pointer;
+}
+
 .btn-dl {
   display: inline-flex;
   align-items: center;
