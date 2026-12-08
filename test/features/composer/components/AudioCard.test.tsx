@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/preact";
+import { fireEvent, render, screen } from "@testing-library/preact";
 import { describe, expect, it } from "vitest";
 import type { SingleAudioResult } from "@/features/tts/signals";
 import { AudioCard } from "@/features/composer/components/AudioCard";
@@ -35,5 +35,19 @@ describe("AudioCard", () => {
     render(<AudioCard result={mp3Result} />);
 
     expect(screen.getByText("MP3 · 128 kbps")).toBeTruthy();
+  });
+
+  it("changes playback speed of the same audio without a new source", () => {
+    const { container } = render(<AudioCard result={result} />);
+    const audio = container.querySelector("audio") as HTMLAudioElement;
+
+    expect(audio.playbackRate).toBe(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "1.5×" }));
+
+    expect(audio.playbackRate).toBe(1.5);
+    expect(screen.getByRole("button", { name: "1.5×" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "1×" }).getAttribute("aria-pressed")).toBe("false");
+    expect(audio.getAttribute("src")).toBe("blob:test-audio");
   });
 });

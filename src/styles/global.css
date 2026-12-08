@@ -1334,10 +1334,30 @@ button:disabled:focus-visible {
 
 .audio-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 .format-tag { font-size: 11px; color: var(--color-dusk-gray); }
+
+.rate-group { display: inline-flex; gap: 2px; }
+.rate-btn {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-dusk-gray);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.rate-btn:hover { color: var(--color-graphite); }
+.rate-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-faded-stone) 22%, transparent);
+  color: var(--color-graphite);
+}
 
 .btn-dl {
   display: inline-flex;

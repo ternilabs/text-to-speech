@@ -6,6 +6,9 @@ type AudioCardProps = {
   result: SingleAudioResult;
 };
 
+const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
+type PlaybackRate = (typeof PLAYBACK_RATES)[number];
+
 const formatTime = (seconds: number) => {
   if (!Number.isFinite(seconds)) return "0:00";
   const minutes = Math.floor(seconds / 60);
@@ -18,6 +21,7 @@ export function AudioCard({ result }: AudioCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -60,6 +64,8 @@ export function AudioCard({ result }: AudioCardProps) {
         ref={audioRef}
         src={result.url}
         preload="metadata"
+        defaultPlaybackRate={playbackRate}
+        playbackRate={playbackRate}
         onLoadedMetadata={(event) => {
           setDuration((event.currentTarget as HTMLAudioElement).duration);
         }}
@@ -111,6 +117,19 @@ export function AudioCard({ result }: AudioCardProps) {
 
       <div className="audio-foot">
         <span className="format-tag">{formatTag}</span>
+        <div className="rate-group" role="group" aria-label="Playback speed">
+          {PLAYBACK_RATES.map((rate) => (
+            <button
+              key={rate}
+              type="button"
+              className="rate-btn"
+              aria-pressed={rate === playbackRate}
+              onClick={() => setPlaybackRate(rate)}
+            >
+              {rate}×
+            </button>
+          ))}
+        </div>
         <a className="btn-dl" href={result.url} download={result.filename} aria-label="Download generated audio">
           <Download size={12} strokeWidth={1.6} />
           Download
