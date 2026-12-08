@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   bulkCsvTextSignal,
   bulkFileNameSignal,
@@ -33,7 +33,7 @@ describe("ComposerInput", () => {
   });
 
   it("renders the single text workspace and updates textSignal", () => {
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     const input = screen.getByPlaceholderText("Enter text to convert to speech...") as HTMLTextAreaElement;
     fireEvent.input(input, { target: { value: "Hello from composer" } });
@@ -42,7 +42,7 @@ describe("ComposerInput", () => {
   });
 
   it("shows character count and enforces 1000 character limit in single mode", () => {
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     const textarea = screen.getByPlaceholderText("Enter text to convert to speech...") as HTMLTextAreaElement;
     fireEvent.input(textarea, { target: { value: "Hello" } });
@@ -51,7 +51,7 @@ describe("ComposerInput", () => {
   });
 
   it("truncates input at 1000 characters", () => {
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     const textarea = screen.getByPlaceholderText("Enter text to convert to speech...") as HTMLTextAreaElement;
     const manyChars = "x".repeat(1010);
@@ -62,17 +62,34 @@ describe("ComposerInput", () => {
   });
 
   it("has maxLength attribute on textarea to prevent typing beyond limit", () => {
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     const textarea = screen.getByPlaceholderText("Enter text to convert to speech...") as HTMLTextAreaElement;
 
     expect(textarea.getAttribute("maxLength")).toBe("1000");
   });
 
+  it("starts generation on Ctrl+Enter or Cmd+Enter only when generation is allowed", () => {
+    const onGenerate = vi.fn();
+    const { rerender } = render(<ComposerInput isBusy={false} canGenerate onGenerate={onGenerate} />);
+    const textarea = screen.getByPlaceholderText("Enter text to convert to speech...");
+
+    expect(fireEvent.keyDown(textarea, { key: "Enter" })).toBe(true);
+    expect(onGenerate).not.toHaveBeenCalled();
+
+    expect(fireEvent.keyDown(textarea, { key: "Enter", ctrlKey: true })).toBe(false);
+    expect(fireEvent.keyDown(textarea, { key: "Enter", metaKey: true })).toBe(false);
+    expect(onGenerate).toHaveBeenCalledTimes(2);
+
+    rerender(<ComposerInput isBusy={false} canGenerate={false} onGenerate={onGenerate} />);
+    fireEvent.keyDown(textarea, { key: "Enter", ctrlKey: true });
+    expect(onGenerate).toHaveBeenCalledTimes(2);
+  });
+
   it("renders CSV import by default in bulk mode", () => {
     modeSignal.value = "bulk";
 
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(screen.getByText((content) => content.includes("Drop a CSV file here"))).toBeTruthy();
     expect(screen.getByText("0 / 50 rows")).toBeTruthy();
@@ -82,7 +99,7 @@ describe("ComposerInput", () => {
     modeSignal.value = "bulk";
     bulkInputSourceSignal.value = "import";
 
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(queryCsvFormatNote()).toBeTruthy();
     expect(screen.getByText("id,text")).toBeTruthy();
@@ -93,7 +110,7 @@ describe("ComposerInput", () => {
     modeSignal.value = "bulk";
     bulkInputSourceSignal.value = "paste";
 
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(queryCsvFormatNote()).toBeTruthy();
     expect(screen.getByText("id,text")).toBeTruthy();
@@ -101,7 +118,7 @@ describe("ComposerInput", () => {
   });
 
   it("does not show CSV format guidance in single mode", () => {
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(queryCsvFormatNote()).toBeNull();
     expect(screen.queryByText("id,text")).toBeNull();
@@ -113,7 +130,7 @@ describe("ComposerInput", () => {
     bulkRowsSignal.value = [{ rowIndex: 1, id: "intro", text: "Hello" }];
     bulkParseErrorSignal.value = "CSV warning";
 
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(screen.getByText((content) => content.includes("You have selected filename clips.csv"))).toBeTruthy();
     expect(screen.getByText("1 / 50 rows")).toBeTruthy();
@@ -123,7 +140,7 @@ describe("ComposerInput", () => {
     modeSignal.value = "bulk";
     bulkInputSourceSignal.value = "paste";
 
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     const input = screen.getByPlaceholderText("Paste CSV rows with id,text columns...") as HTMLTextAreaElement;
     fireEvent.input(input, { target: { value: "id,text\nintro,Hello" } });
@@ -141,7 +158,7 @@ describe("ComposerInput", () => {
     bulkParseErrorSignal.value = "Old import warning";
 
     setBulkInputSource("paste");
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(screen.getByPlaceholderText("Paste CSV rows with id,text columns...")).toBeTruthy();
     expect(screen.getByText("0 / 50 rows")).toBeTruthy();
@@ -158,7 +175,7 @@ describe("ComposerInput", () => {
     bulkParseErrorSignal.value = "Old paste warning";
 
     setBulkInputSource("import");
-    render(<ComposerInput isBusy={false} />);
+    render(<ComposerInput isBusy={false} canGenerate={false} onGenerate={vi.fn()} />);
 
     expect(screen.getByText((content) => content.includes("Drop a CSV file here"))).toBeTruthy();
     expect(screen.getByText("0 / 50 rows")).toBeTruthy();

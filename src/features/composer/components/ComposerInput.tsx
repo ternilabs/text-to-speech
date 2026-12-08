@@ -37,9 +37,11 @@ function BulkCsvFormatNote() {
 
 type ComposerInputProps = {
   isBusy: boolean;
+  canGenerate: boolean;
+  onGenerate(): void;
 };
 
-export function ComposerInput({ isBusy }: ComposerInputProps) {
+export function ComposerInput({ isBusy, canGenerate, onGenerate }: ComposerInputProps) {
   const [isDragActive, setIsDragActive] = useState(false);
   const isBulkMode = modeSignal.value === "bulk";
   const isImportMode = bulkInputSourceSignal.value === "import";
@@ -66,6 +68,11 @@ export function ComposerInput({ isBusy }: ComposerInputProps) {
               } else {
                 textSignal.value = raw;
               }
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey) || event.isComposing) return;
+              event.preventDefault();
+              if (canGenerate) onGenerate();
             }}
           />
           <div className="char-row">

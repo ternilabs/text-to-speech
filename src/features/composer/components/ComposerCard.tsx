@@ -27,7 +27,7 @@ export function ComposerCard({
   return (
     <>
       <section className="composer-card" aria-label="Text to speech composer">
-        <ComposerInput isBusy={isBusy} />
+        <ComposerInput isBusy={isBusy} canGenerate={canGenerate} onGenerate={onGenerate} />
         <div className="divider" />
         <div className={`toolbar${isBusy ? " preview-disabled" : ""}`}>
           <ComposerSettingsDropdown disabled={isModelLoading} />
