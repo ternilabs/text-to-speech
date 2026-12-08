@@ -59,7 +59,7 @@ NODE_PATH="$PW_MODULES" node .claude/skills/verify-ternilabs-tts/drive-single-pl
 
 ## Evidence
 
-Each drive writes to the folder it is given, under `.mpdev/evidence/verify-ternilabs-tts/`. Git ignores that folder, and cleanup leaves it in place.
+Each drive writes to the folder it is given, under `.mpdev/evidence/verify-ternilabs-tts/`. Cleanup leaves it in place. The tracked `.gitignore` does not list `.mpdev/`, so keep it out of git with `git check-ignore -q .mpdev/ || echo .mpdev/ >> "$(git rev-parse --git-common-dir)/info/exclude"` before the first drive.
 
 - `result.json`: the player state before and after the speed click (`src`, `playbackRate`, `defaultPlaybackRate`, download `href`, count of `generate` messages, pressed buttons). It also holds the measured media seconds per wall second at 1× and at the chosen speed.
 - `before.png`, `after.png`: full-page screenshots.
