@@ -27,7 +27,7 @@ describe("encodeMp3WithFallbackSignal", () => {
     });
 
     expect(result).toEqual({ ok: true, bytes: new Uint8Array([1, 2, 3]), mimeType: "audio/mpeg" });
-    expect(configure).toHaveBeenCalledWith({ channels: 1, sampleRate: 24000, bitrate: 192 });
+    expect(configure).toHaveBeenCalledWith({ channels: 1, sampleRate: 24000, bitrate: 160 });
     expect(encode).toHaveBeenCalledWith([new Float32Array([0, 0.5])]);
     expect(finalize).toHaveBeenCalledOnce();
   });
