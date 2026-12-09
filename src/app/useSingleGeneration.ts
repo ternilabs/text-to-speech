@@ -36,6 +36,7 @@ const toBlobPart = (bytes: ArrayBuffer | Uint8Array) => {
 const createAudioResult = (
   bytes: ArrayBuffer | Uint8Array,
   format: OutputFormat,
+  sampleRate: number,
   warnings: string[],
 ) => {
   const mimeType = format === "mp3" ? "audio/mpeg" : "audio/wav";
@@ -50,6 +51,7 @@ const createAudioResult = (
     mimeType,
     format,
     requestedFormat: outputFormatSignal.value,
+    sampleRate,
     voice: selectedVoiceSignal.value,
     device: deviceSignal.value,
     speed: speedSignal.value,
@@ -191,12 +193,12 @@ export function useSingleGeneration(): {
         const isValidMp3 = mp3.ok ? await validateMp3(mp3.bytes) : false;
 
         if (mp3.ok && isValidMp3) {
-          createAudioResult(mp3.bytes, "mp3", []);
+          createAudioResult(mp3.bytes, "mp3", audio.sampleRate, []);
         } else {
-          createAudioResult(wavBuffer, "wav", ["mp3_failed_fallback_wav"]);
+          createAudioResult(wavBuffer, "wav", audio.sampleRate, ["mp3_failed_fallback_wav"]);
         }
       } else {
-        createAudioResult(wavBuffer, "wav", []);
+        createAudioResult(wavBuffer, "wav", audio.sampleRate, []);
       }
 
       statusSignal.value = "ready";

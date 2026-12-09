@@ -44,6 +44,7 @@ describe("ComposerStatePanel", () => {
       mimeType: "audio/wav",
       format: "wav",
       requestedFormat: "wav",
+      sampleRate: 24000,
       voice: "af_heart",
       device: "wasm",
       speed: 1,
