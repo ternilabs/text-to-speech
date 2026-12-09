@@ -1,3 +1,6 @@
+> [!NOTE]
+> Currently using this repository as a testing ground for developing agentic workflows.
+
 # TerniLabs Text-to-Speech
 
 A browser-only text-to-speech app for generating single or bulk audio locally with Kokoro.js.
