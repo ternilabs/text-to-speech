@@ -61,7 +61,7 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "Bulk" }));
+    fireEvent.click(screen.getByRole("option", { name: "Bulk" }));
 
     expect(modeSignal.value).toBe("bulk");
   });
@@ -70,7 +70,7 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "MP3 Experimental" }));
+    fireEvent.click(screen.getByRole("option", { name: "MP3 Experimental" }));
 
     expect(outputFormatSignal.value).toBe("mp3");
   });
@@ -84,7 +84,7 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "WebGPU" }));
+    fireEvent.click(screen.getByRole("option", { name: "WebGPU" }));
 
     expect(deviceSignal.value).toBe("webgpu");
   });
@@ -164,9 +164,9 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "Bulk" }));
-    fireEvent.click(screen.getByRole("button", { name: "MP3 Experimental" }));
-    fireEvent.click(screen.getByRole("button", { name: "WebGPU" }));
+    fireEvent.click(screen.getByRole("option", { name: "Bulk" }));
+    fireEvent.click(screen.getByRole("option", { name: "MP3 Experimental" }));
+    fireEvent.click(screen.getByRole("option", { name: "WebGPU" }));
     fireEvent.input(screen.getByRole("slider"), { target: { value: "1.15" } });
 
     expect(JSON.parse(localStorage.getItem(TTS_SETTINGS_STORAGE_KEY) ?? "{}")).toEqual({
@@ -185,7 +185,7 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "Paste rows" }));
+    fireEvent.click(screen.getByRole("option", { name: "Paste rows" }));
 
     expect(bulkInputSourceSignal.value).toBe("paste");
   });
@@ -200,7 +200,7 @@ describe("ComposerSettingsDropdown", () => {
     render(<ComposerSettingsDropdown />);
 
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    fireEvent.click(screen.getByRole("button", { name: "Bulk" }));
+    fireEvent.click(screen.getByRole("option", { name: "Bulk" }));
 
     expect(modeSignal.value).toBe("bulk");
     expect(singleAudioResultSignal.value).toBeNull();

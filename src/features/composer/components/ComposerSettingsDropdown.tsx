@@ -166,8 +166,8 @@ export function ComposerSettingsDropdown({ disabled = false }: ComposerSettingsD
               </button>
               <div className={`setting-menu${openMenu === "mode" ? " open" : ""}`} role="listbox" aria-label="Mode selection">
                 {MODE_OPTIONS.map(opt => (
-                  <button key={opt.value} type="button" className={`setting-option${modeSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectMode(opt.value)}>
-                    <span className="setting-check">{modeSignal.value === opt.value ? "\u2713" : ""}</span>
+                  <button key={opt.value} type="button" role="option" aria-selected={modeSignal.value === opt.value} className={`setting-option${modeSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectMode(opt.value)}>
+                    <span className="setting-check" aria-hidden="true">{modeSignal.value === opt.value ? "\u2713" : ""}</span>
                     {opt.label}
                   </button>
                 ))}
@@ -193,8 +193,8 @@ export function ComposerSettingsDropdown({ disabled = false }: ComposerSettingsD
               </button>
               <div className={`setting-menu${openMenu === "bulk-input" ? " open" : ""}`} role="listbox" aria-label="Bulk input selection">
                 {BULK_INPUT_OPTIONS.map(opt => (
-                  <button key={opt.value} type="button" className={`setting-option${bulkInputSourceSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectBulkInput(opt.value)}>
-                    <span className="setting-check">{bulkInputSourceSignal.value === opt.value ? "\u2713" : ""}</span>
+                  <button key={opt.value} type="button" role="option" aria-selected={bulkInputSourceSignal.value === opt.value} className={`setting-option${bulkInputSourceSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectBulkInput(opt.value)}>
+                    <span className="setting-check" aria-hidden="true">{bulkInputSourceSignal.value === opt.value ? "\u2713" : ""}</span>
                     {opt.label}
                   </button>
                 ))}
@@ -240,8 +240,8 @@ export function ComposerSettingsDropdown({ disabled = false }: ComposerSettingsD
               </button>
               <div className={`setting-menu${openMenu === "fmt" ? " open" : ""}`} role="listbox" aria-label="Format selection">
                 {FORMAT_OPTIONS.map(opt => (
-                  <button key={opt.value} type="button" className={`setting-option${outputFormatSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectFormat(opt.value)}>
-                    <span className="setting-check">{outputFormatSignal.value === opt.value ? "\u2713" : ""}</span>
+                  <button key={opt.value} type="button" role="option" aria-selected={outputFormatSignal.value === opt.value} className={`setting-option${outputFormatSignal.value === opt.value ? " selected" : ""}`} onClick={() => selectFormat(opt.value)}>
+                    <span className="setting-check" aria-hidden="true">{outputFormatSignal.value === opt.value ? "\u2713" : ""}</span>
                     {opt.label}
                   </button>
                 ))}
@@ -270,11 +270,13 @@ export function ComposerSettingsDropdown({ disabled = false }: ComposerSettingsD
                   <button
                     key={opt.value}
                     type="button"
+                    role="option"
+                    aria-selected={deviceSignal.value === opt.value}
                     className={`setting-option${deviceSignal.value === opt.value ? " selected" : ""}`}
                     disabled={opt.value === "webgpu" && !hasWebGpu}
                     onClick={() => selectBackend(opt.value)}
                   >
-                    <span className="setting-check">{deviceSignal.value === opt.value ? "\u2713" : ""}</span>
+                    <span className="setting-check" aria-hidden="true">{deviceSignal.value === opt.value ? "\u2713" : ""}</span>
                     {opt.value === "webgpu" && !hasWebGpu ? "WebGPU unavailable" : opt.label}
                   </button>
                 ))}
