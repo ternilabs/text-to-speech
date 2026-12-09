@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/preact";
+import { fireEvent, render, screen, within } from "@testing-library/preact";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   appErrorSignal,
@@ -87,6 +87,31 @@ describe("ComposerSettingsDropdown", () => {
     fireEvent.click(screen.getByRole("button", { name: "WebGPU" }));
 
     expect(deviceSignal.value).toBe("webgpu");
+  });
+
+  it("exposes each option by its label with its selected state", () => {
+    Object.defineProperty(navigator, "gpu", {
+      configurable: true,
+      value: {},
+    });
+
+    render(<ComposerSettingsDropdown />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+
+    const menus = [
+      { listbox: "Mode selection", options: [["Single", true], ["Bulk", false]] },
+      { listbox: "Bulk input selection", options: [["Import CSV", true], ["Paste rows", false]] },
+      { listbox: "Format selection", options: [["WAV", true], ["MP3 Experimental", false]] },
+      { listbox: "Backend selection", options: [["WASM / CPU", true], ["WebGPU", false]] },
+    ] as const;
+
+    for (const menu of menus) {
+      const listbox = within(screen.getByRole("listbox", { name: menu.listbox }));
+      for (const [name, selected] of menu.options) {
+        expect(listbox.getByRole("option", { name, selected })).toBeTruthy();
+      }
+    }
   });
 
   it("updates speed via range slider", () => {
