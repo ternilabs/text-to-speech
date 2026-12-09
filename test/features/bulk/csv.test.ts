@@ -29,6 +29,24 @@ describe("parseCsvToBulkRows", () => {
     ]);
   });
 
+  it("keeps a double quote inside an unquoted field as text", () => {
+    const result = parseCsvToBulkRows('id,text\ntv,The screen is 55" wide.\nremote,Batteries included.');
+
+    expect(result.rows).toEqual([
+      { rowIndex: 1, id: "tv", text: 'The screen is 55" wide.' },
+      { rowIndex: 2, id: "remote", text: "Batteries included." },
+    ]);
+  });
+
+  it("still reads a quoted field that has a space before the opening quote", () => {
+    const result = parseCsvToBulkRows('id,text\nintro, "Hello, world"\noutro,Bye');
+
+    expect(result.rows).toEqual([
+      { rowIndex: 1, id: "intro", text: "Hello, world" },
+      { rowIndex: 2, id: "outro", text: "Bye" },
+    ]);
+  });
+
   it("accepts filename and paragraph aliases", () => {
     const result = parseCsvToBulkRows("filename,paragraph\nclip-1,Read this");
 
