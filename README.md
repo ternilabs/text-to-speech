@@ -26,7 +26,7 @@ summary,"This is the closing narration."
 ## Output Formats
 
 - `WAV` is the baseline output format.
-- `MP3 Experimental` attempts browser/WASM MP3 encoding at 192 kbps.
+- `MP3 Experimental` attempts browser/WASM MP3 encoding at 160 kbps.
 
 If MP3 encoding or validation fails, the app writes a WAV fallback instead. Bulk exports record this as `mp3_failed_fallback_wav` in `results.json`.
 

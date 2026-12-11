@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Download, Pause, Play } from "preact-feather";
+import { MP3_BITRATE_KBPS } from "@/features/tts/constants";
 import type { SingleAudioResult } from "@/features/tts/signals";
 
 type AudioCardProps = {
@@ -51,8 +52,8 @@ export function AudioCard({ result }: AudioCardProps) {
   };
 
   const formatTag = result.format === "wav"
-    ? "WAV · 44.1 kHz · 16-bit"
-    : "MP3 · 128 kbps";
+    ? `WAV · ${result.sampleRate / 1000} kHz · 16-bit`
+    : `MP3 · ${MP3_BITRATE_KBPS} kbps`;
 
   return (
     <section className="audio-card" aria-label="Generated audio">

@@ -9,6 +9,7 @@ const result: SingleAudioResult = {
   mimeType: "audio/wav",
   format: "wav",
   requestedFormat: "wav",
+  sampleRate: 24000,
   voice: "af_heart",
   device: "wasm",
   speed: 1,
@@ -23,7 +24,7 @@ describe("AudioCard", () => {
     expect(screen.getByRole("button", { name: "Play generated audio" })).toBeTruthy();
     expect(screen.getByText("ter-clip.wav")).toBeTruthy();
     expect(screen.getByText("Kokoro · WAV · af_heart · WASM · 1.00x")).toBeTruthy();
-    expect(screen.getByText("WAV · 44.1 kHz · 16-bit")).toBeTruthy();
+    expect(screen.getByText("WAV · 24 kHz · 16-bit")).toBeTruthy();
 
     const download = screen.getByRole("link", { name: "Download generated audio" }) as HTMLAnchorElement;
     expect(download.getAttribute("href")).toBe("blob:test-audio");
@@ -34,6 +35,6 @@ describe("AudioCard", () => {
     const mp3Result = { ...result, format: "mp3" as const };
     render(<AudioCard result={mp3Result} />);
 
-    expect(screen.getByText("MP3 · 128 kbps")).toBeTruthy();
+    expect(screen.getByText("MP3 · 160 kbps")).toBeTruthy();
   });
 });

@@ -12,7 +12,7 @@ export const KOKORO_MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 export const DEFAULT_DEVICE: DeviceOption = "wasm";
 export const DEFAULT_FORMAT: OutputFormat = "wav";
 export const DEFAULT_SPEED = 1;
-export const MP3_BITRATE_KBPS = 192;
+export const MP3_BITRATE_KBPS = 160;
 
 export const VOICE_OPTIONS = [
   { id: "af_heart", name: "Heart", language: "en-us", gender: "Female", traits: "warm" },

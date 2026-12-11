@@ -166,7 +166,7 @@ describe("ComposerSettingsDropdown", () => {
   });
 
   it("resets audio result and status when switching mode", () => {
-    singleAudioResultSignal.value = { url: "blob:test", filename: "test.wav", mimeType: "audio/wav", format: "wav", requestedFormat: "wav", voice: "af_heart", device: "wasm", speed: 1, warnings: [] };
+    singleAudioResultSignal.value = { url: "blob:test", filename: "test.wav", mimeType: "audio/wav", format: "wav", requestedFormat: "wav", sampleRate: 24000, voice: "af_heart", device: "wasm", speed: 1, warnings: [] };
     statusSignal.value = "ready";
     statusMessageSignal.value = "Audio ready.";
     appErrorSignal.value = "some error";

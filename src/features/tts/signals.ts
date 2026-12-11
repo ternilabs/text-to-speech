@@ -15,6 +15,7 @@ export type SingleAudioResult = {
   mimeType: string;
   format: OutputFormat;
   requestedFormat: OutputFormat;
+  sampleRate: number;
   voice: string;
   device: DeviceOption;
   speed: number;
