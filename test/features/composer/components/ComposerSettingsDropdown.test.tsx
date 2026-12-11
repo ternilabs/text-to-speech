@@ -17,6 +17,7 @@ import {
   speedSignal,
   statusMessageSignal,
   statusSignal,
+  textSignal,
 } from "@/features/tts/signals";
 import { TTS_SETTINGS_STORAGE_KEY } from "@/features/tts/settingsStorage";
 import { ComposerSettingsDropdown } from "@/features/composer/components/ComposerSettingsDropdown";
@@ -183,6 +184,43 @@ describe("ComposerSettingsDropdown", () => {
     expect(statusMessageSignal.value).toBe("Ready for local generation.");
     expect(appErrorSignal.value).toBeNull();
     expect(appWarningsSignal.value).toEqual([]);
+  });
+
+  it("keeps typed text and generated audio when picking the mode already active", () => {
+    const audio = { url: "blob:test", filename: "test.wav", mimeType: "audio/wav", format: "wav" as const, requestedFormat: "wav" as const, voice: "af_heart", device: "wasm" as const, speed: 1, warnings: [] };
+    textSignal.value = "Hello there";
+    singleAudioResultSignal.value = audio;
+    statusSignal.value = "ready";
+    statusMessageSignal.value = "Audio ready.";
+
+    render(<ComposerSettingsDropdown />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Single" }));
+    fireEvent.click(screen.getByRole("button", { name: "✓Single" }));
+
+    expect(modeSignal.value).toBe("single");
+    expect(textSignal.value).toBe("Hello there");
+    expect(singleAudioResultSignal.value).toEqual(audio);
+    expect(statusSignal.value).toBe("ready");
+    expect(statusMessageSignal.value).toBe("Audio ready.");
+  });
+
+  it("keeps pasted bulk rows when picking the mode already active", () => {
+    modeSignal.value = "bulk";
+    bulkInputSourceSignal.value = "paste";
+    bulkCsvTextSignal.value = "id,text\nintro,Hello";
+    bulkRowsSignal.value = [{ rowIndex: 1, id: "intro", text: "Hello" }];
+
+    render(<ComposerSettingsDropdown />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Bulk" }));
+    fireEvent.click(screen.getByRole("button", { name: "✓Bulk" }));
+
+    expect(modeSignal.value).toBe("bulk");
+    expect(bulkCsvTextSignal.value).toBe("id,text\nintro,Hello");
+    expect(bulkRowsSignal.value).toEqual([{ rowIndex: 1, id: "intro", text: "Hello" }]);
   });
 });
 

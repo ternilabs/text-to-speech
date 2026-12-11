@@ -100,6 +100,10 @@ export function ComposerSettingsDropdown({ disabled = false }: ComposerSettingsD
   };
 
   const selectMode = (value: string) => {
+    if (value === modeSignal.value) {
+      setOpenMenu(null);
+      return;
+    }
     modeSignal.value = value as "single" | "bulk";
     // Reset input signals when switching modes
     textSignal.value = "";
