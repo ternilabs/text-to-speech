@@ -28,7 +28,7 @@ const splitCsvRows = (input: string) => {
   for (let index = 0; index < input.length; index += 1) {
     const char = input[index];
 
-    if (char === "\"") {
+    if (char === "\"" && (inQuotes || current.trim() === "")) {
       if (inQuotes && input[index + 1] === "\"") {
         current += "\"";
         index += 1;
