@@ -24,7 +24,6 @@ export function App() {
   const isBusy = singleGeneration.isGenerating || bulkExport.isExporting;
   const canGenerateSingle = singleGeneration.canGenerate && !bulkExport.isExporting;
   const canGenerateBulk = bulkRowsSignal.value.length > 0 && !isBusy;
-  const mergedError = appErrorSignal.value ?? bulkExport.error;
   const isReady = statusSignal.value === "ready" && isSingleMode && singleAudioResultSignal.value;
 
   const handleBulkGenerate = async () => {
@@ -84,7 +83,7 @@ export function App() {
       <div className="content-area">
         <StatusRows
           mode={modeSignal.value}
-          status={mergedError ? "error" : statusSignal.value}
+          status={appErrorSignal.value ? "error" : statusSignal.value}
           progress={bulkExport.progress}
         />
         {isReady ? <AudioCard result={singleAudioResultSignal.value!} /> : null}
