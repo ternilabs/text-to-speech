@@ -123,6 +123,7 @@ export function ComposerInput({ isBusy, canGenerate, onGenerate }: ComposerInput
       onDrop={(event) => {
         event.preventDefault();
         setIsDragActive(false);
+        if (isBusy) return;
         const file = event.dataTransfer?.files[0];
         if (file) {
           void readCsvFile(file);

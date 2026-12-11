@@ -136,6 +136,21 @@ describe("ComposerInput", () => {
     expect(screen.getByText("1 / 50 rows")).toBeTruthy();
   });
 
+  it("ignores a CSV dropped on the import box while busy", async () => {
+    modeSignal.value = "bulk";
+    bulkFileNameSignal.value = "first.csv";
+    const firstRows = [{ rowIndex: 1, id: "intro", text: "Hello" }];
+    bulkRowsSignal.value = firstRows;
+
+    const { container } = render(<ComposerInput isBusy canGenerate={false} onGenerate={vi.fn()} />);
+    const file = new File(["id,text\nother,Replaced row\n"], "second.csv", { type: "text/csv" });
+    fireEvent.drop(container.querySelector("#bulk-panel")!, { dataTransfer: { files: [file] } });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(bulkFileNameSignal.value).toBe("first.csv");
+    expect(bulkRowsSignal.value).toEqual(firstRows);
+  });
+
   it("renders pasted CSV input when import is disabled", () => {
     modeSignal.value = "bulk";
     bulkInputSourceSignal.value = "paste";
